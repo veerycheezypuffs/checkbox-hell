@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkbox Hell</title>
+</head>
+<body>
+  <div id="container"></div>
+
+  <script>
+    const TOTAL = 10000;
+    const container = document.getElementById("container");
+
+    let checkedCount = 0;
+
+    for (let i = 0; i < TOTAL; i++) {
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) {
+          checkedCount++;
+        } else {
+          checkedCount--;
+        }
+
+        if (checkedCount === TOTAL) {
+          alert("Congratulations.");
+          location.reload();
+        }
+      });
+
+      container.appendChild(checkbox);
+    }
+  </script>
+</body>
+</html>
